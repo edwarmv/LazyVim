@@ -1170,14 +1170,6 @@ return {
         desc = "Go to file (line)",
         remap = true,
       },
-      {
-        "gx",
-        function()
-          require("pathfinder").gx()
-        end,
-        desc = "Open with system app",
-        remap = true,
-      },
     },
   },
   {
