@@ -35,7 +35,10 @@ return {
     opts = {
       enable = {
         -- Disable terminal colors to avoid issues with reporting light/dark mode
-        terminal = false,
+        terminal = true,
+      },
+      styles = {
+        transparency = false,
       },
       dim_inactive_windows = true,
       highlight_groups = {
