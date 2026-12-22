@@ -23,6 +23,37 @@ vim.keymap.set(
   { desc = "Clear hlsearch, update diff and redraw" }
 )
 
+-- "," repeats the last non-editing action (with its count):
+--   - motions: w, }, fx, %, *, ]d, ... (also mappings that move the cursor)
+--   - jumps and scrolls, when they move the cursor: G, H, <C-d>, ...
+--   - tab switches: gt, gT
+--   - horizontal scrolls: zl, zL, zh, zH
+--   - window commands: <C-w>< <C-w>- <C-w>+ <C-w>w ... (any <C-w>, incl. <C-w>c!)
+-- Never repeats edits, or "," itself.
+local last ---@type vim.event.cmdatom.data?
+vim.api.nvim_create_autocmd("CmdAtom", {
+  callback = function(ev)
+    -- Skip edits, and the "," mapping itself.
+    local d = ev.data
+    local motion = d.moved or ev.match == "motion"
+    -- Plus tab switches, horizontal scrolls and window commands (resize, etc.),
+    -- which don't necessarily move the cursor.
+    local cmd = ev.match == "normal" and d.cmd
+    local repeatable = cmd and (vim.list_contains({ "gt", "gT", "zl", "zL", "zh", "zH" }, cmd) or cmd:find("^<C%-W>"))
+    if (motion or repeatable) and not (d.changed or d.lhs == ",") then
+      last = ev.data
+    end
+  end,
+})
+vim.keymap.set("n", "<C-,>", function()
+  -- CmdAtom is deferred; schedule the replay, in case "," follows a motion.
+  vim.schedule(function()
+    if last then
+      vim.api.nvim_feedkeys(last.keys or last.lhs, last.keys and "n" or "m", false)
+    end
+  end)
+end)
+
 -- toggle options
 Snacks.toggle.option("scrollbind", { name = "Scrollbind" }):map("<leader><leader>us")
 Snacks.toggle
