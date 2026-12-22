@@ -31,7 +31,6 @@ return {
     dependencies = {
       {
         "dnlhc/glance.nvim",
-        event = "LspAttach",
         cmd = "Glance",
         opts = function()
           local glance = require("glance")
