@@ -82,8 +82,15 @@ end, { desc = "Move Tab" })
 
 vim.keymap.set("n", "<leader><tab>O", function()
   vim.cmd("tabonly")
-  vim.cmd("only")
-  Snacks.bufdelete.other()
+  local visible = {}
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    visible[vim.api.nvim_win_get_buf(win)] = true
+  end
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[buf].buflisted and not visible[buf] then
+      Snacks.bufdelete({ buf = buf })
+    end
+  end
 end, { desc = "Close Other Tabs And Buffers" })
 
 vim.keymap.set("n", "<leader><tab><tab>", ":exe 'tabn '.g:lasttab<cr>", { silent = true, desc = "Last Used Tab" })
