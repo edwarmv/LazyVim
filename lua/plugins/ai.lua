@@ -10,11 +10,30 @@ return {
     },
     opts = function()
       return {
+        adapters = {
+          acp = {
+            copilot_acp = function()
+              return require("codecompanion.adapters").extend("copilot_acp", {
+                commands = {
+                  -- Fusion can't be set as a `model` over ACP, only through CLI flags
+                  default = {
+                    "copilot",
+                    "--acp",
+                    "--stdio",
+                    "--model",
+                    "fusion",
+                    "--fusion-tier",
+                    "standard",
+                  },
+                },
+              })
+            end,
+          },
+        },
         interactions = {
           chat = {
             adapter = {
-              name = "copilot",
-              model = "claude-sonnet-5.5",
+              name = "copilot_acp",
             },
             keymaps = {
               clear = {
