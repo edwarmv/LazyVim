@@ -141,8 +141,8 @@ return {
       opts = {
         cli = {
           mux = {
-            enabled = vim.env.REX_SESSION ~= nil or vim.env.TMUX ~= nil,
-            backend = vim.env.REX_SESSION and "rex" or "tmux",
+            enabled = vim.env.REX_BLOCK ~= nil or vim.env.TMUX ~= nil,
+            backend = vim.env.REX_BLOCK and "rex" or "tmux",
             create = "split",
           },
           tools = {
