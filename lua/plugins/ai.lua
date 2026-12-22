@@ -131,7 +131,7 @@ return {
     {
       "folke/sidekick.nvim",
       dependencies = {
-        "willian/sidekick-rex.nvim",
+        { dir = "~/Dev/personal/sidekick-rex.nvim", name = "sidekick-rex.nvim" },
       },
       optional = true,
       config = function(_, opts)
