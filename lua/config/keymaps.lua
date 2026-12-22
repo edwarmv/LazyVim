@@ -4,7 +4,7 @@
 vim.keymap.set("i", "<C-b>", "<left>")
 vim.keymap.set("i", "<C-f>", "<right>")
 vim.keymap.set("c", "<C-a>", "<c-b>")
-vim.keymap.set("i", "<C-S-f>", "<c-f>")
+vim.keymap.set("i", "<C-i>", "<c-f>")
 vim.keymap.set("c", "<C-b>", "<left>")
 vim.keymap.set("c", "<C-f>", "<right>")
 
