@@ -509,20 +509,7 @@ return {
             ["<leader>y"] = "copy_selector",
             ["/"] = false,
             ["z"] = false,
-            ["s"] = {
-              "quick_jump",
-              config = {
-                on_jump = nil,
-                jump_labels = "jfkdlsahgnuvrbytmiceoxwpqz",
-              },
-            },
-            ["S"] = {
-              "quick_jump",
-              config = {
-                on_jump = "open_or_toggle",
-                jump_labels = "jfkdlsahgnuvrbytmiceoxwpqz",
-              },
-            },
+            ["s"] = false,
             ["t"] = false,
             ["<M-c>"] = {
               function()
