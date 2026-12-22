@@ -1,3 +1,5 @@
+local sonnet = "claude-sonnet-5.6"
+
 return {
   {
     "olimorris/codecompanion.nvim",
@@ -49,13 +51,13 @@ return {
           inline = {
             adapter = {
               name = "copilot",
-              model = "claude-sonnet-5.5",
+              model = sonnet,
             },
           },
           background = {
             adapter = {
               name = "copilot",
-              model = "claude-sonnet-5.5",
+              model = sonnet,
             },
             chat = {
               opts = {
@@ -181,7 +183,7 @@ return {
       provider = "copilot",
       providers = {
         copilot = {
-          model_id = "claude-sonnet-5.5",
+          model_id = sonnet,
         },
       },
       picker = "snacks",
