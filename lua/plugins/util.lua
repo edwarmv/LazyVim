@@ -130,4 +130,13 @@ return {
       },
     },
   },
+  {
+    "sontungexpt/url-open",
+    event = "VeryLazy",
+    opts = {
+      highlight = {
+        link = false,
+      },
+    },
+  },
 }
