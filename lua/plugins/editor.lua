@@ -384,7 +384,7 @@ return {
           styles = {
             lazygit = {
               keys = {
-                { "Q", "hide", mode = { "t", "n" } },
+                hide_lazygit = { "Q", "hide", mode = { "t", "n" } },
               },
               wo = {
                 winhighlight = "NormalFloat:Normal",
