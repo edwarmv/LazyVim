@@ -1112,8 +1112,8 @@ return {
         map('n', '<leader>ghQ', function() gs.setqflist('all') end, "Set QF List (All)")
         map('n', '<leader>ghq', gs.setqflist, "Set QF List (Hunks)")
         -- Toggles
-        map('n', '<leader>gtb', gs.toggle_current_line_blame, "Toggle Current Line Blame")
-        map('n', '<leader>gtw', gs.toggle_word_diff, "Toggle Word Diff")
+        map('n', '<leader>gh<C-b>', gs.toggle_current_line_blame, "Toggle Current Line Blame")
+        map('n', '<leader>gh<C-w>', gs.toggle_word_diff, "Toggle Word Diff")
         map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "GitSigns Select Hunk")
       end,
     },
