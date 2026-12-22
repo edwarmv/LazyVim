@@ -69,6 +69,18 @@ return {
         extensions = {
           history = {
             enabled = true,
+            opts = {
+              title_generation_opts = {
+                adapter = "copilot",
+                model = sonnet,
+              },
+              summary = {
+                generation_opts = {
+                  adapter = "copilot",
+                  model = sonnet,
+                },
+              },
+            },
           },
           ui = {
             enabled = true,
