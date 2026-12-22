@@ -19,11 +19,14 @@ local function select_git_submodule(on_select)
     return
   end
 
+  ---@type { path: string, flag: string, changes?: integer }[]
   local submodules = {}
   for _, line in ipairs(vim.split(submodule_result.stdout, "\n", { trimempty = true })) do
-    local path = vim.trim(line):match("^%S+%s+([^%s]+)")
+    -- First char: " " in sync, "+" checked-out commit differs, "-" not initialized, "U" conflicts
+    local flag = line:sub(1, 1)
+    local path = line:sub(2):match("^%S+%s+([^%s]+)")
     if path then
-      table.insert(submodules, path)
+      table.insert(submodules, { path = path, flag = flag })
     end
   end
 
@@ -32,19 +35,57 @@ local function select_git_submodule(on_select)
     return
   end
 
-  table.sort(submodules)
-  table.insert(submodules, 1, ".")
+  table.sort(submodules, function(a, b)
+    return a.path < b.path
+  end)
+  table.insert(submodules, 1, { path = ".", flag = " " })
+
+  -- Run `git status` for every entry in parallel, then collect results.
+  local jobs = {}
+  for i, item in ipairs(submodules) do
+    -- Uninitialized submodules have an empty dir; git status there would report the parent repo.
+    if item.flag ~= "-" then
+      jobs[i] = vim.system(
+        { "git", "status", "--porcelain" },
+        { cwd = item.path == "." and repo_root or vim.fs.joinpath(repo_root, item.path) }
+      )
+    end
+  end
+  for i, job in pairs(jobs) do
+    local res = job:wait()
+    if res.code == 0 then
+      submodules[i].changes = #vim.split(res.stdout, "\n", { trimempty = true })
+    end
+  end
+
+  local width = 0
+  for _, item in ipairs(submodules) do
+    width = math.max(width, vim.fn.strdisplaywidth(item.path == "." and "(root)" or item.path))
+  end
 
   vim.ui.select(submodules, {
     prompt = "Select submodule",
     format_item = function(item)
-      return item == "." and "(root)" or item
+      local name = item.path == "." and "(root)" or item.path
+      local status = {}
+      if item.flag == "-" then
+        table.insert(status, "not initialized")
+      elseif item.flag == "U" then
+        table.insert(status, "conflicts")
+      elseif item.flag == "+" then
+        table.insert(status, "new commits")
+      end
+      if item.changes and item.changes > 0 then
+        table.insert(status, item.changes .. " changed")
+      end
+      local label = vim.tbl_isempty(status) and "✓ clean" or ("● " .. table.concat(status, ", "))
+      return name .. string.rep(" ", width - vim.fn.strdisplaywidth(name) + 2) .. label
     end,
   }, function(choice)
     if choice == nil then
       return
     end
-    on_select(choice == "." and repo_root or vim.fs.joinpath(repo_root, choice))
+    on_select(choice.path == "." and repo_root or vim.fs.joinpath(repo_root, choice.path))
   end)
 end
 
