@@ -6,6 +6,7 @@ vim.g.snacks_animate = false
 vim.g.trouble_lualine = false
 vim.g.use_noice = false
 vim.g.use_incline = false
+vim.g.use_bufferline = true
 
 local user_preferences = require("user_preferences")
 

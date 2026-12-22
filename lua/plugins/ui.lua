@@ -21,6 +21,22 @@ return {
         opts.sections.lualine_x[8] = "" -- Disable diff
       end
       table.insert(opts.sections.lualine_y, 1, { "filetype" })
+      if not vim.g.use_bufferline then
+        opts.options.always_show_tabline = false
+        opts.tabline = {
+          lualine_a = {
+            {
+              "tabs",
+              mode = 2,
+              max_length = function()
+                return vim.o.columns
+              end,
+              component_separators = { left = "│", right = "│" },
+              section_separators = { left = "", right = "" },
+            },
+          },
+        }
+      end
       if not vim.g.use_noice then
         local function macro()
           local reg = vim.fn.reg_recording()
@@ -143,6 +159,7 @@ return {
   },
   {
     "akinsho/bufferline.nvim",
+    enabled = vim.g.use_bufferline,
     opts = {
       options = {
         mode = "tabs",
