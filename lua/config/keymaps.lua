@@ -7,12 +7,6 @@ vim.keymap.set("c", "<C-a>", "<c-b>")
 vim.keymap.set("i", "<C-S-f>", "<c-f>")
 vim.keymap.set("c", "<C-b>", "<left>")
 vim.keymap.set("c", "<C-f>", "<right>")
-vim.keymap.set("n", "<C-S-l>", function()
-  MultiCursor.clear(0)
-  vim.cmd("nohlsearch")
-  vim.cmd("diffupdate")
-  Snacks.notifier.hide()
-end)
 
 -- Scroll 5 characters horizontally using Alt + h / l
 vim.keymap.set({ "n", "v" }, "<C-S-y>", "5zh", { desc = "Scroll left" })
@@ -20,6 +14,14 @@ vim.keymap.set({ "n", "v" }, "<C-S-e>", "5zl", { desc = "Scroll right" })
 -- Scroll half a screen width using Ctrl + Shift + H / L
 vim.keymap.set({ "n", "v" }, "<C-S-u>", "zH", { desc = "Scroll half screen left" })
 vim.keymap.set({ "n", "v" }, "<C-S-d>", "zL", { desc = "Scroll half screen right" })
+
+-- Neovim's default <C-l> (LazyVim remaps it to window navigation)
+vim.keymap.set(
+  "n",
+  "<C-S-l>",
+  "<Cmd>nohlsearch<Bar>diffupdate<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace('nvim.multicursor'), 0, -1)<Bar>normal! <C-L><CR>",
+  { desc = "Clear hlsearch, update diff and redraw" }
+)
 
 -- toggle options
 Snacks.toggle.option("scrollbind", { name = "Scrollbind" }):map("<leader><leader>us")
