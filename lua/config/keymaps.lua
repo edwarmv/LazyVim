@@ -56,14 +56,6 @@ end)
 
 -- toggle options
 Snacks.toggle.option("scrollbind", { name = "Scrollbind" }):map("<leader><leader>us")
-Snacks.toggle
-  .option("clipboard", {
-    off = "",
-    on = "unnamedplus",
-    name = "System Clipboard",
-    global = true,
-  })
-  :map("<leader><leader>uc")
 Snacks.toggle.zoom():map("<S-esc>", { mode = { "n", "i", "x", "t" } })
 
 -- save file
