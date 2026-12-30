@@ -15,6 +15,16 @@ return {
       },
     },
     {
+      "delphinus/md-render.nvim",
+      dependencies = {
+        { "nvim-mini/mini.icons" },
+        { "delphinus/budoux.lua" },
+      },
+      keys = {
+        { "<Leader>cP", "<Plug>(md-render-toggle)", desc = "Markdown render (toggle)" },
+      },
+    },
+    {
       "yousefhadder/markdown-plus.nvim",
       ft = "markdown",
       opts = {},
