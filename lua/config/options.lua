@@ -34,7 +34,6 @@ opt.fillchars = {
 }
 opt.listchars = {
   tab = "> ",
-  eol = " ",
 }
 
 vim.cmd("packadd nvim.undotree")
