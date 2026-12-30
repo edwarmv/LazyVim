@@ -2,6 +2,7 @@ return {
   { -- Markdown
     {
       "MeanderingProgrammer/render-markdown.nvim",
+      ft = { "kulala_ui" },
       opts = {
         code = {
           border = "thick",

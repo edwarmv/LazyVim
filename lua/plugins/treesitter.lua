@@ -28,6 +28,9 @@ return {
               generate_from_json = false,
             },
           }
+          -- kulala.nvim builds this parser itself, but into nvim-treesitter's install dir.
+          -- Register it without install_info so :TSUpdate doesn't report it as unavailable.
+          parsers.kulala_http = {}
         end,
       })
 
